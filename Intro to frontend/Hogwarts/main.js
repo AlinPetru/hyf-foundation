@@ -20,9 +20,9 @@ function getRandomHouse() {
 
 // assign a house after audio
 function assignHouse() {
-  const name = nameInput.value
+  const name = nameInput.value.trim()
 
-  if (name.trim() === '') {
+  if (name === '') {
     result.textContent = 'Please enter your name!'
     return
   }
@@ -36,6 +36,9 @@ function assignHouse() {
   sortingSound.play()
 
   sortingSound.onended = function () {
+    result.textContent = `${name} belongs in ${house}! ${description}`
+  }
+  sortingSound.onerror = function () {
     result.textContent = `${name} belongs in ${house}! ${description}`
   }
 }
